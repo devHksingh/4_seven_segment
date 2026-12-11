@@ -31,6 +31,18 @@ Computers read binary, but humans usually read decimals.
  If you type 110 in your code, the Arduino thinks you mean one hundred and ten.
 But if you type 0b110, the Arduino knows you mean the binary code 
 for individual switches: On, On, Off (which is the math value 6).
+
+1. CLK (Clock Line)
+
+The CLK pin handles the timing.
+• The Analogy: Think of CLK as a metronome or a steady heartbeat.
+• How it works: Digital signals move incredibly fast. To prevent the data from getting scrambled, the Arduino toggles the CLK pin up and down (HIGH and LOW) at a steady pace. Every time the clock pin changes state, it signals to the display chip: "Okay, look at the Data pin right now!"
+
+2. DIO (Data Input/Output)
+
+The DIO pin carries the actual information.
+• The Analogy: Think of DIO as a telegraph wire sending Morse code.
+• How it works: This single wire carries the actual 1s and 0s that tell the display which LEDs to light up. The Arduino holds the DIO line high (1) or low (0) precisely when the CLK pin pulses. Because it is an Input/Output pin, the display can also use this same wire to tell the Arduino, "Got it, packet received!"
 */
 const uint8_t word_HELO[] = {
   0b01110110, // H
@@ -83,8 +95,10 @@ Let's break down your specific code piece by piece:
 • false (leading_zeros): This tells the display whether to fill empty spaces with zeros.
 	• If true, it would print 0001.
 	• Because it is false, it hides the zeros and just prints 1.
-• 1 (length): This defines how many digits of your display this number is allowed to occupy. Since your number is just a single digit long (1), you set the length to 1.
-• 0 (position): This sets the starting point on your 4-digit screen, counting from left to right. Microcontrollers start counting at 0:
+• 1 (length): This defines how many digits of your display this number is allowed to occupy.
+ Since your number is just a single digit long (1), you set the length to 1.
+• 0 (position): This sets the starting point on your 4-digit screen, 
+counting from left to right. Microcontrollers start counting at 0:
 	• 0 = Far Left Digit (Digit 1)
 	• 1 = Second Digit (Digit 2)
 	• 2 = Third Digit (Digit 3)
