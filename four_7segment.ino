@@ -16,7 +16,7 @@ TM1637Display display(CLK, DIO);
     //  E       C
     //  |       |
     //   -- D --   (DP)
-
+// THIS IS 
 // 0b[DP][G][F][E][D][C][B][A]
 
 /*
